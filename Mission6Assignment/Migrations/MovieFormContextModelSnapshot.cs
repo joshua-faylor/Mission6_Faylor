@@ -16,15 +16,32 @@ namespace Mission6Assignment.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.0");
 
-            modelBuilder.Entity("Mission6Assignment.Models.Form", b =>
+            modelBuilder.Entity("Mission6Assignment.Models.Category", b =>
                 {
-                    b.Property<int>("FormID")
+                    b.Property<int>("CategoryId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Category")
+                    b.Property<string>("CategoryName")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.HasKey("CategoryId");
+
+                    b.ToTable("Categories");
+                });
+
+            modelBuilder.Entity("Mission6Assignment.Models.MovieForm", b =>
+                {
+                    b.Property<int>("MovieId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("CategoryId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool?>("CopiedToPlex")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Director")
                         .IsRequired()
@@ -33,7 +50,7 @@ namespace Mission6Assignment.Migrations
                     b.Property<bool?>("Edited")
                         .HasColumnType("INTEGER");
 
-                    b.Property<bool?>("Lent")
+                    b.Property<bool?>("LentTo")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Notes")
@@ -48,13 +65,23 @@ namespace Mission6Assignment.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Year")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                    b.Property<int>("Year")
+                        .HasColumnType("INTEGER");
 
-                    b.HasKey("FormID");
+                    b.HasKey("MovieId");
+
+                    b.HasIndex("CategoryId");
 
                     b.ToTable("Forms");
+                });
+
+            modelBuilder.Entity("Mission6Assignment.Models.MovieForm", b =>
+                {
+                    b.HasOne("Mission6Assignment.Models.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId");
+
+                    b.Navigation("Category");
                 });
 #pragma warning restore 612, 618
         }

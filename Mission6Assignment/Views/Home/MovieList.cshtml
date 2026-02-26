@@ -1,0 +1,43 @@
+@using Microsoft.AspNetCore.Http.Features
+@model List<Movie>
+
+@{
+}
+
+
+
+<table class="table-bordered">
+    
+    <!-- Create a table heading -->
+    <thead class="fw-bold">
+    <tr>
+        <th>Category</th>
+        <th>Title</th>
+        <th>Year</th>
+        <th>Director</th>
+        <th>Rating</th>
+        <th>Edited</th>
+        <th>LentTo</th>
+        <th>CopiedToPlex</th>
+        <th>Notes</th>
+    </tr>
+    </thead>
+
+    <!-- For each row in the database, it will create a new row in the table -->
+    @foreach (var x in Model)
+    {
+        <tbody>
+        <tr>
+            <td>@x.Category</td>
+            <td>@x.Title</td>
+            <td>@x.Director</td>
+            <td>@x.Rating</td>
+            <td>@x.Edited</td>
+            <td>@x.LentTo</td>
+            <td>@x.CopedToPlex</td>
+            <td>@x.Notes</td>
+        </tr>
+        </tbody>
+    }
+
+</table>

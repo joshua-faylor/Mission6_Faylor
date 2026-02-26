@@ -8,5 +8,8 @@ public class MovieFormContext : DbContext
         
     }
     
-    public DbSet<Form> Forms { get; set; }
+    // define the tables in the database
+    public DbSet<MovieForm> Movies { get; set; }
+    
+    public DbSet<Category> Categories { get; set; }
 }

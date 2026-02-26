@@ -29,9 +29,9 @@ public class HomeController : Controller
     }
     
     [HttpPost]
-    public IActionResult MovieForm(Form response)
+    public IActionResult MovieForm(MovieForm response)
     {
-        _context.Forms.Add(response);
+        _context.Movies.Add(response);
         _context.SaveChanges();
 
         return View("Confirmation", response);

@@ -269,3 +269,4 @@
 /Users/xenorex/RiderProjects/Mission6Assignment/Mission6Assignment/bin/Debug/net10.0/runtimes/win/lib/net9.0/System.Windows.Extensions.dll
 /Users/xenorex/RiderProjects/Mission6Assignment/Mission6Assignment/obj/Debug/net10.0/Mission6Assignment.csproj.AssemblyReference.cache
 /Users/xenorex/RiderProjects/Mission6Assignment/Mission6Assignment/obj/Debug/net10.0/Mission6.FB4B2233.Up2Date
+/Users/xenorex/RiderProjects/Mission6Assignment/Mission6Assignment/obj/Debug/net10.0/Mission6Assignment.sourcelink.json
